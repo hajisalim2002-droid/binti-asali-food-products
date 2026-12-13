@@ -1,0 +1,596 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Binti Asali Food Products - Quality honey, nutritious flour and pili pili sauce.">
+<title>Binti Asali Food Products | Nature's Goodness</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --gold: #e8a91c;
+  --deep: #38240f;
+  --brown: #70451c;
+  --cream: #fff9ec;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior:smooth; }
+
+body {
+  font-family:'DM Sans',sans-serif;
+  color:var(--deep);
+  background:var(--cream);
+  line-height:1.6;
+}
+
+header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:#fffdf7;
+  box-shadow:0 2px 15px #38240f12;
+}
+
+nav {
+  max-width:1200px;
+  margin:auto;
+  padding:16px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.logo {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  font-weight:800;
+  color:var(--brown);
+}
+
+.logo span { color:var(--gold); }
+
+.nav-links {
+  display:flex;
+  gap:25px;
+  align-items:center;
+}
+
+.nav-links a {
+  text-decoration:none;
+  color:var(--deep);
+  font-size:14px;
+  font-weight:600;
+}
+
+.nav-links a:hover { color:var(--gold); }
+
+.lang {
+  border:1px solid var(--gold);
+  background:transparent;
+  padding:9px 14px;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:700;
+  color:var(--brown);
+}
+
+.menu-btn {
+  display:none;
+  border:0;
+  background:none;
+  font-size:25px;
+  cursor:pointer;
+}
+
+.hero {
+  min-height:590px;
+  padding:80px 7%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:50px;
+  background:
+    radial-gradient(circle at 85% 20%,#f9d77d 0,transparent 28%),
+    linear-gradient(120deg,#fff5d9,#f6d88e);
+}
+
+.hero-content { max-width:580px; }
+
+.eyebrow {
+  display:inline-block;
+  background:#ffffffa8;
+  color:var(--brown);
+  padding:8px 17px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:22px;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,6vw,70px);
+  line-height:1.1;
+  margin-bottom:22px;
+}
+
+.hero h1 span { color:#b87908; }
+
+.hero p {
+  color:#674d30;
+  font-size:17px;
+  margin-bottom:30px;
+  max-width:480px;
+}
+
+.btn {
+  display:inline-block;
+  padding:14px 25px;
+  background:var(--deep);
+  color:white;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:700;
+  transition:.25s;
+}
+
+.btn:hover {
+  background:#986013;
+  transform:translateY(-3px);
+}
+
+.btn-outline {
+  background:transparent;
+  border:1px solid var(--deep);
+  color:var(--deep);
+  margin-left:10px;
+}
+
+.hero-art {
+  width:min(420px,100%);
+  min-height:350px;
+  border-radius:48% 48% 25% 25%;
+  background:
+    radial-gradient(circle at 50% 40%,#ffe69b,#e8a91c 65%,#ad7013);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:130px;
+  box-shadow:0 25px 50px #75470c30;
+}
+
+section { padding:85px 7%; }
+
+.section-heading {
+  text-align:center;
+  max-width:650px;
+  margin:0 auto 45px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.section-heading p { color:#806d54; }
+
+.products {
+  background:#fffdf8;
+}
+
+.product-grid {
+  max-width:1150px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+}
+
+.product-card {
+  background:white;
+  border:1px solid #f1e6d2;
+  border-radius:14px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.product-card:hover {
+  transform:translateY(-7px);
+  box-shadow:0 15px 35px #38240f12;
+}
+
+.product-visual {
+  height:220px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:90px;
+  background:linear-gradient(140deg,#fff0c2,#f5d47e);
+}
+
+.product-info { padding:23px; }
+
+.product-info h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  margin-bottom:9px;
+}
+
+.product-info p {
+  font-size:14px;
+  color:#796a57;
+  min-height:55px;
+  margin-bottom:20px;
+}
+
+.order-link {
+  display:inline-block;
+  color:#94600e;
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+}
+
+.about {
+  background:#f8edda;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:60px;
+}
+
+.about-art {
+  min-height:330px;
+  border-radius:15px;
+  background:linear-gradient(145deg,#e8b43e,#8d591e);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:110px;
+}
+
+.about h2 {
+  font-family:'Playfair Display',serif;
+  font-size:40px;
+  margin-bottom:20px;
+}
+
+.about p {
+  color:#725c40;
+  margin-bottom:15px;
+}
+
+.features {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+  margin-top:28px;
+}
+
+.feature {
+  background:#fffaf0;
+  border-radius:10px;
+  padding:18px;
+  text-align:center;
+  font-weight:700;
+  font-size:14px;
+}
+
+.education {
+  text-align:center;
+  background:#fffdf8;
+}
+
+.education-box {
+  max-width:850px;
+  margin:auto;
+  padding:45px;
+  background:#fff2d1;
+  border-radius:16px;
+}
+
+.education-box h2 {
+  font-family:'Playfair Display',serif;
+  font-size:34px;
+  margin-bottom:15px;
+}
+
+.education-box p {
+  color:#725c40;
+  margin-bottom:25px;
+}
+
+.contact {
+  background:#392612;
+  color:white;
+  text-align:center;
+}
+
+.contact h2 {
+  font-family:'Playfair Display',serif;
+  font-size:40px;
+  margin-bottom:15px;
+}
+
+.contact p {
+  color:#ead8b9;
+  margin-bottom:25px;
+}
+
+.contact .btn {
+  background:var(--gold);
+  color:#38240f;
+}
+
+.contact-details {
+  margin-top:35px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:30px;
+}
+
+.contact-details a {
+  color:#f9d77d;
+  text-decoration:none;
+}
+
+footer {
+  background:#25180d;
+  color:#d8c4a5;
+  padding:25px 7%;
+  text-align:center;
+  font-size:13px;
+}
+
+.whatsapp-float {
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  z-index:99;
+  background:#20bd65;
+  color:white;
+  text-decoration:none;
+  padding:14px 19px;
+  border-radius:40px;
+  font-weight:700;
+  box-shadow:0 5px 20px #0003;
+}
+
+@media(max-width:800px) {
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:70px;
+    left:0;
+    width:100%;
+    background:white;
+    padding:25px;
+    flex-direction:column;
+    box-shadow:0 10px 20px #0001;
+  }
+
+  .nav-links.show { display:flex; }
+  .menu-btn { display:block; }
+  .hero { flex-direction:column; text-align:center; padding-top:60px; }
+  .hero-content { margin:auto; }
+  .hero p { margin-left:auto; margin-right:auto; }
+  .hero-art { min-height:260px; max-width:300px; font-size:100px; }
+  .product-grid { grid-template-columns:1fr; max-width:430px; }
+  .about { grid-template-columns:1fr; }
+  .features { grid-template-columns:1fr; }
+  section { padding:65px 6%; }
+}
+
+@media(max-width:420px) {
+  .logo { font-size:20px; }
+  .hero h1 { font-size:42px; }
+  .btn-outline { margin:12px 0 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+  <div class="logo">BINTI <span>ASALI.</span></div>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home" data-en="Home" data-sw="Nyumbani">Home</a>
+    <a href="#about" data-en="About Us" data-sw="Kuhusu Sisi">About Us</a>
+    <a href="#products" data-en="Products" data-sw="Bidhaa">Products</a>
+    <a href="#education" data-en="Nutrition" data-sw="Lishe">Nutrition</a>
+    <a href="#contact" data-en="Contact" data-sw="Mawasiliano">Contact</a>
+  </div>
+
+  <div>
+    <button class="lang" id="langBtn" onclick="toggleLanguage()">SW</button>
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </div>
+</nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow" data-en="WELCOME TO BINTI ASALI" data-sw="KARIBU BINTI ASALI">WELCOME TO BINTI ASALI</div>
+
+    <h1 data-en="Nature's Goodness, <span>Delivered with Care.</span>" data-sw="Ubora wa Asili, <span>Kwa Upendo na Uangalifu.</span>">
+      Nature's Goodness, <span>Delivered with Care.</span>
+    </h1>
+
+    <p data-en="Discover our range of food products, including honey, nutritious flour and pili pili sauce. Quality products for your everyday needs."
+       data-sw="Gundua bidhaa zetu mbalimbali za chakula, zikiwemo asali, unga wa lishe na pilipili sauce. Bidhaa kwa mahitaji yako ya kila siku.">
+      Discover our range of food products, including honey, nutritious flour and pili pili sauce.
+    </p>
+
+    <a href="#products" class="btn" data-en="Explore Products" data-sw="Tazama Bidhaa">Explore Products</a>
+    <a href="#contact" class="btn btn-outline" data-en="Contact Us" data-sw="Wasiliana Nasi">Contact Us</a>
+  </div>
+
+  <div class="hero-art" aria-label="Honey">🍯</div>
+</section>
+
+<section class="products" id="products">
+  <div class="section-heading">
+    <h2 data-en="Our Products" data-sw="Bidhaa Zetu">Our Products</h2>
+    <p data-en="Explore products available at Binti Asali Food Products."
+       data-sw="Gundua bidhaa zinazopatikana Binti Asali Food Products.">
+       Explore products available at Binti Asali Food Products.
+    </p>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card">
+      <div class="product-visual">🍯</div>
+      <div class="product-info">
+        <h3 data-en="Pure Honey" data-sw="Asali">Pure Honey</h3>
+        <p data-en="Discover our honey products. Contact us for available packaging and sizes."
+           data-sw="Pata bidhaa zetu za asali. Wasiliana nasi kwa taarifa za vifungashio na ujazo.">
+           Discover our honey products.
+        </p>
+        <a class="order-link" href="https://wa.me/255678415465?text=Hello%20Binti%20Asali%2C%20I%20am%20interested%20in%20honey." data-en="Order via WhatsApp →" data-sw="Agiza WhatsApp →">Order via WhatsApp →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-visual">🌾</div>
+      <div class="product-info">
+        <h3 data-en="Nutritious Flour" data-sw="Unga wa Lishe">Nutritious Flour</h3>
+        <p data-en="Ask us about our available nutritious flour products."
+           data-sw="Wasiliana nasi kujua aina za unga wa lishe zinazopatikana.">
+           Ask us about our available nutritious flour products.
+        </p>
+        <a class="order-link" href="https://wa.me/255678415465?text=Hello%20Binti%20Asali%2C%20I%20am%20interested%20in%20nutritious%20flour." data-en="Order via WhatsApp →" data-sw="Agiza WhatsApp →">Order via WhatsApp →</a>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-visual">🌶️</div>
+      <div class="product-info">
+        <h3 data-en="Pili Pili Sauce" data-sw="Pilipili Sauce">Pili Pili Sauce</h3>
+        <p data-en="Discover our pili pili sauce. Contact us for product details."
+           data-sw="Fahamu zaidi kuhusu pilipili sauce yetu kwa kuwasiliana nasi.">
+           Discover our pili pili sauce.
+        </p>
+        <a class="order-link" href="https://wa.me/255678415465?text=Hello%20Binti%20Asali%2C%20I%20am%20interested%20in%20pili%20pili%20sauce." data-en="Order via WhatsApp →" data-sw="Agiza WhatsApp →">Order via WhatsApp →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-art">🌻🍯</div>
+
+  <div>
+    <div class="eyebrow" data-en="OUR STORY" data-sw="HISTORIA YETU">OUR STORY</div>
+
+    <h2 data-en="About Binti Asali" data-sw="Kuhusu Binti Asali">About Binti Asali</h2>
+
+    <p data-en="Binti Asali Food Products is a food products business offering honey, nutritious flour and pili pili sauce."
+       data-sw="Binti Asali Food Products ni biashara inayojihusisha na bidhaa za chakula zikiwemo asali, unga wa lishe na pilipili sauce.">
+       Binti Asali Food Products is a food products business offering honey, nutritious flour and pili pili sauce.
+    </p>
+
+    <p data-en="We also provide nutrition education and serve customers through wholesale and retail sales."
+       data-sw="Pia tunatoa elimu ya lishe na kuwahudumia wateja kupitia mauzo ya jumla na rejareja.">
+       We also provide nutrition education and serve customers through wholesale and retail sales.
+    </p>
+
+    <div class="features">
+      <div class="feature">🍯<br>Quality Products</div>
+      <div class="feature">🌿<br>Nutrition Education</div>
+      <div class="feature">🤝<br>Wholesale & Retail</div>
+    </div>
+  </div>
+</section>
+
+<section class="education" id="education">
+  <div class="education-box">
+    <div class="eyebrow">FOOD & NUTRITION</div>
+
+    <h2 data-en="Nutrition Education Matters" data-sw="Elimu ya Lishe ni Muhimu">
+      Nutrition Education Matters
+    </h2>
+
+    <p data-en="Understanding food and nutrition helps individuals and families make informed food choices. Connect with Binti Asali for nutrition education."
+       data-sw="Kuelewa chakula na lishe husaidia watu na familia kufanya maamuzi sahihi kuhusu chakula. Wasiliana na Binti Asali kupata elimu ya lishe.">
+       Understanding food and nutrition helps individuals and families make informed food choices.
+    </p>
+
+    <a href="https://wa.me/255678415465?text=Hello%20Binti%20Asali%2C%20I%20would%20like%20to%20know%20more%20about%20nutrition%20education." class="btn" data-en="Learn More" data-sw="Jifunze Zaidi">Learn More</a>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 data-en="Let's Connect!" data-sw="Wasiliana Nasi!">Let's Connect!</h2>
+
+  <p data-en="Interested in our products or want to place an order? We are happy to hear from you."
+     data-sw="Unahitaji bidhaa zetu au ungependa kuweka oda? Tunafurahi kuwasiliana nawe.">
+     Interested in our products or want to place an order?
+  </p>
+
+  <a class="btn" href="https://wa.me/255678415465?text=Hello%20Binti%20Asali%20Food%20Products">
+    WhatsApp: 0678 415 465
+  </a>
+
+  <div class="contact-details">
+    <a href="tel:+255678415465">☎ 0678 415 465</a>
+    <a href="https://www.instagram.com/bintiasali_foodproducts/" target="_blank">◎ Instagram</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>© <span id="year"></span> Binti Asali Food Products. All Rights Reserved.</p>
+  <p>Nature's Goodness, Delivered with Care.</p>
+</footer>
+
+<a class="whatsapp-float" href="https://wa.me/255678415465?text=Hello%20Binti%20Asali">
+  ☎ WhatsApp
+</a>
+
+<script>
+let currentLanguage = "en";
+
+function toggleLanguage() {
+  currentLanguage = currentLanguage === "en" ? "sw" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(element => {
+    element.innerHTML = element.getAttribute("data-" + currentLanguage);
+  });
+
+  document.getElementById("langBtn").textContent =
+    currentLanguage === "en" ? "SW" : "EN";
+
+  document.documentElement.lang = currentLanguage;
+}
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
